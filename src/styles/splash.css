@@ -1,0 +1,205 @@
+.splash-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: linear-gradient(135deg, #4caf50, #81c784);
+  color: white;
+  text-align: center;
+  animation: fadeIn 1.2s ease-in-out;
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Añadimos burbujas de fondo */
+.splash-container::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    radial-gradient(circle at 20% 20%, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 50%),
+    radial-gradient(circle at 80% 30%, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 50%),
+    radial-gradient(circle at 40% 70%, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 50%),
+    radial-gradient(circle at 70% 90%, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 50%);
+  z-index: 0;
+}
+
+.splash-container h1 {
+  font-size: 2.8rem;
+  margin-bottom: 20px;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+  animation: slideUp 0.8s ease forwards;
+  position: relative;
+  z-index: 1;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.splash-tagline {
+  font-size: 1.3rem;
+  max-width: 80%;
+  margin: 0 auto 30px;
+  animation: slideUp 1s ease forwards;
+  position: relative;
+  z-index: 1;
+  font-style: italic;
+}
+
+.splash-pet-container {
+  position: relative;
+  margin-bottom: 30px;
+  z-index: 1;
+}
+
+.splash-logo {
+  font-size: 5.5rem;
+  margin-bottom: 10px;
+  animation: pulse 2s infinite;
+  text-shadow: 0 0 20px rgba(255,255,255,0.5);
+}
+
+.pet-icons {
+  display: flex;
+  justify-content: center;
+  margin-top: -20px;
+}
+
+.pet-icon {
+  font-size: 2.5rem;
+  margin: 0 10px;
+  position: relative;
+}
+
+.dog {
+  animation: bounce 3s infinite;
+  animation-delay: 0.2s;
+}
+
+.cat {
+  animation: bounce 3s infinite;
+  animation-delay: 0.7s;
+}
+
+.bird {
+  animation: bounce 3s infinite;
+  animation-delay: 1.2s;
+}
+
+.loading-container {
+  width: 80%;
+  max-width: 300px;
+  height: 12px;
+  background-color: rgba(255,255,255,0.3);
+  border-radius: 20px;
+  overflow: hidden;
+  margin-bottom: 15px;
+  position: relative;
+  z-index: 1;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.loading-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #ffffff, #e0f2f1);
+  border-radius: 20px;
+  transition: width 0.3s ease;
+  position: relative;
+}
+
+.loading-bar::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(90deg, 
+    rgba(255,255,255,0) 0%, 
+    rgba(255,255,255,0.5) 50%, 
+    rgba(255,255,255,0) 100%);
+  animation: shimmer 1.5s infinite;
+}
+
+.loading-text {
+  font-size: 1rem;
+  opacity: 0.9;
+  position: relative;
+  z-index: 1;
+  margin-bottom: 30px;
+}
+
+.tip-container {
+  background-color: rgba(255,255,255,0.2);
+  padding: 15px 20px;
+  border-radius: 15px;
+  max-width: 90%;
+  margin-top: 20px;
+  backdrop-filter: blur(5px);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  position: relative;
+  z-index: 1;
+  animation: fadeIn 0.5s ease;
+}
+
+.tip-text {
+  font-size: 1rem;
+  margin: 0;
+  animation: fadeInOut 4s infinite;
+}
+
+@keyframes fadeIn { 
+  from { opacity: 0 } 
+  to { opacity: 1 } 
+}
+
+@keyframes fadeInOut {
+  0% { opacity: 0; transform: translateY(10px); }
+  10% { opacity: 1; transform: translateY(0); }
+  90% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-10px); }
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-15px); }
+  60% { transform: translateY(-7px); }
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+@media (max-width: 768px) {
+  .splash-container h1 {
+    font-size: 2.2rem;
+  }
+  
+  .splash-tagline {
+    font-size: 1.1rem;
+  }
+  
+  .splash-logo {
+    font-size: 4.5rem;
+  }
+  
+  .pet-icon {
+    font-size: 2rem;
+  }
+}

@@ -1,0 +1,16 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Solo permitir operaciones desde la colección "pets"
+    match /pets/{petId} {
+      allow read, write: if true; // temporal, mientras pruebas
+    }
+
+    // Denegar todo lo demás
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
+
